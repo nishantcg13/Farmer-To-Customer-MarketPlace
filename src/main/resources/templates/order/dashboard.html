@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Order Management Dashboard</title>
+</head>
+
+<body>
+
+    <h1>Farmer-to-Consumer Marketplace</h1>
+    <h2>Order Management Dashboard</h2>
+    <h3>Welcome to Order Management</h3>
+
+    <ul>
+        <li><a th:href="@{/orders/my-orders}">My Orders</a></li>
+        <li><a th:href="@{/orders/place}">Place New Order</a></li>
+        <li><a th:href="@{/orders/track}">Track Order</a></li>
+        <li><a th:href="@{/recurring-orders/my}">Recurring Orders</a></li>
+        <li><a th:href="@{/orders/farmer}">Farmer Orders</a></li>
+    </ul>
+
+</body>
+</html>
