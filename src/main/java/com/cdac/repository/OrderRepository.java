@@ -1,7 +1,8 @@
-package com.cdac.order.repository;
+package com.cdac.repository;
 
-import com.cdac.order.entity.Order;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.cdac.entity.Order;
 
 import java.time.LocalDate;
 import java.util.List;

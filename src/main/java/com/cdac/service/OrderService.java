@@ -1,13 +1,14 @@
-package com.cdac.order.service;
+package com.cdac.service;
 
-import com.cdac.order.dto.OrderDtos.*;
-import com.cdac.order.entity.Order;
-import com.cdac.order.entity.Order.DeliveryType;
-import com.cdac.order.entity.Order.OrderStatus;
-import com.cdac.order.entity.OrderItem;
-import com.cdac.order.entity.RecurringOrder;
-import com.cdac.order.repository.OrderRepository;
-import com.cdac.order.service.OrderGateway.ProductDetails;
+import com.cdac.dto.OrderDtos.*;
+import com.cdac.entity.Order;
+import com.cdac.entity.OrderItem;
+import com.cdac.entity.RecurringOrder;
+import com.cdac.entity.Order.DeliveryType;
+import com.cdac.entity.Order.OrderStatus;
+import com.cdac.repository.OrderRepository;
+import com.cdac.service.OrderGateway.ProductDetails;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

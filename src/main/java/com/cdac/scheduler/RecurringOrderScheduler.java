@@ -1,10 +1,11 @@
-package com.cdac.order.scheduler;
+package com.cdac.scheduler;
 
-import com.cdac.order.service.RecurringOrderService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+
+import com.cdac.service.RecurringOrderService;
 
 import java.util.List;
 

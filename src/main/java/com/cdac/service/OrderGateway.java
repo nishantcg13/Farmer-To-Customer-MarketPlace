@@ -1,4 +1,4 @@
-package com.cdac.order.service;
+package com.cdac.service;
 
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;

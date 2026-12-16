@@ -1,7 +1,8 @@
-package com.cdac.order.controller;
+package com.cdac.controller;
 
-import com.cdac.order.dto.OrderDtos.*;
-import com.cdac.order.service.OrderService;
+import com.cdac.dto.OrderDtos.*;
+import com.cdac.service.OrderService;
+
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

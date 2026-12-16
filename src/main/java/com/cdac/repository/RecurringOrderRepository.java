@@ -1,8 +1,9 @@
-package com.cdac.order.repository;
+package com.cdac.repository;
 
-import com.cdac.order.entity.RecurringOrder;
-import com.cdac.order.entity.RecurringOrder.RecurringStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.cdac.entity.RecurringOrder;
+import com.cdac.entity.RecurringOrder.RecurringStatus;
 
 import java.time.LocalDate;
 import java.util.List;

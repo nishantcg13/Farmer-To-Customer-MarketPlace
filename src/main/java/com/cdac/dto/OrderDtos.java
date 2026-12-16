@@ -1,11 +1,5 @@
-package com.cdac.order.dto;
+package com.cdac.dto;
 
-import com.cdac.order.entity.Order.DeliveryType;
-import com.cdac.order.entity.Order.OrderStatus;
-import com.cdac.order.entity.Order.PaymentMethod;
-import com.cdac.order.entity.Order.PaymentStatus;
-import com.cdac.order.entity.RecurringOrder.Frequency;
-import com.cdac.order.entity.RecurringOrder.RecurringStatus;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
@@ -16,6 +10,13 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.cdac.entity.Order.DeliveryType;
+import com.cdac.entity.Order.OrderStatus;
+import com.cdac.entity.Order.PaymentMethod;
+import com.cdac.entity.Order.PaymentStatus;
+import com.cdac.entity.RecurringOrder.Frequency;
+import com.cdac.entity.RecurringOrder.RecurringStatus;
 
 /**
  * Every request/response object of the order module, kept in one file.

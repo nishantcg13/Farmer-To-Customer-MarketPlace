@@ -1,12 +1,13 @@
-package com.cdac.order.entity;
+package com.cdac.entity;
 
-import com.cdac.order.entity.Order.DeliveryType;
-import com.cdac.order.entity.Order.PaymentMethod;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+
+import com.cdac.entity.Order.DeliveryType;
+import com.cdac.entity.Order.PaymentMethod;
 
 /**
  * A daily/weekly/every-N-days subscription (blueprint entity #14).

@@ -1,9 +1,10 @@
-package com.cdac.order.controller;
+package com.cdac.controller;
 
-import com.cdac.order.dto.OrderDtos.CreateRecurringRequest;
-import com.cdac.order.dto.OrderDtos.RecurringOrderResponse;
-import com.cdac.order.dto.OrderDtos.UpdateRecurringRequest;
-import com.cdac.order.service.RecurringOrderService;
+import com.cdac.dto.OrderDtos.CreateRecurringRequest;
+import com.cdac.dto.OrderDtos.RecurringOrderResponse;
+import com.cdac.dto.OrderDtos.UpdateRecurringRequest;
+import com.cdac.service.RecurringOrderService;
+
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;

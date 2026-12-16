@@ -1,4 +1,4 @@
-package com.cdac.order.entity;
+package com.cdac.entity;
 
 import jakarta.persistence.*;
 
