@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Access Denied')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <div class="alert-error-box mx-auto text-center" style="max-width: 520px; margin-top: 32px; padding: 24px;">
+        <h2 style="color: #900000;" class="mb-2">Access Denied</h2>
+        <p class="mb-3">You are not authorized to access this page.</p>
+        <a th:href="@{/}" class="btn-green">Go to Home</a>
+    </div>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>

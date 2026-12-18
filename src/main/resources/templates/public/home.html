@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Home')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <!-- Welcome Section -->
+    <div class="welcome-box">
+        <h2 class="mb-2">Welcome to Farmer to Consumer Marketplace</h2>
+        <p class="mb-3">Buy fresh fruits, vegetables, dairy and more directly from verified farmers.</p>
+        <a th:href="@{/products}" class="btn-light-green">Browse Products</a>
+    </div>
+
+    <!-- Recently Added Products -->
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h4 class="mb-0">Recently Added Products</h4>
+        <a th:href="@{/products}">View All Products &raquo;</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3" th:each="product : ${recentProducts}">
+            <div class="product-card">
+                <div>
+                    <img th:src="${product.imageUrl != null ? product.imageUrl : '/images/products/placeholder.svg'}"
+                         th:alt="${product.name}" class="product-card-img">
+                    <div class="product-title" th:text="${product.name}">Tomato</div>
+                    <div class="product-price"
+                         th:text="'&#8377; ' + ${product.price} + (${product.unit != null} ? ' / ' + ${product.unit} : '')">
+                        &#8377; 30 / kg
+                    </div>
+                    <div class="small mb-2" th:if="${product.farmerName != null}" th:text="${product.farmerName}">Patil Farms</div>
+                </div>
+                <div>
+                    <a th:href="@{/products/{id}(id=${product.id})}" class="btn-light-green w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12" th:if="${recentProducts == null or #lists.isEmpty(recentProducts)}">
+            <div class="section-box text-center">No products available right now.</div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="section-box">
+        <h4 class="mb-2">How It Works</h4>
+        <div class="row g-2">
+            <div class="col-md-4">
+                <strong>1. Browse Products</strong>
+                <p class="mb-0 small">Explore fresh produce, dairy, and grains listed directly by local farmers.</p>
+            </div>
+            <div class="col-md-4">
+                <strong>2. Place Order</strong>
+                <p class="mb-0 small">Add items to your cart or set up daily recurring deliveries with ease.</p>
+            </div>
+            <div class="col-md-4">
+                <strong>3. Get Fresh Products at Your Doorstep</strong>
+                <p class="mb-0 small">Receive farm-fresh items delivered directly from verified farmers.</p>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>

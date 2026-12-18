@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('My Cart')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <h2 class="mb-3">My Cart</h2>
+
+    <div th:if="${successMessage}" class="alert-success-box" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error-box" th:text="${errorMessage}"></div>
+
+    <table class="market-table">
+        <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${cartItems}">
+            <td th:text="${item.product.name}">Tomato</td>
+            <td th:text="'&#8377; ' + ${item.product.price} + (${item.product.unit != null} ? ' / ' + ${item.product.unit} : '')">&#8377; 30 / kg</td>
+            <td>
+                <form th:action="@{/consumer/cart/update}" method="post" class="d-flex align-items-center gap-1">
+                    <input type="hidden" name="cartItemId" th:value="${item.id}">
+                    <input type="number" name="quantity" th:value="${item.quantity}" min="1"
+                           th:max="${item.product.stockQuantity}" class="form-control" style="width: 70px;">
+                    <button type="submit" class="btn-plain">Update</button>
+                </form>
+            </td>
+            <td th:text="'&#8377; ' + ${item.lineTotal}">&#8377; 60</td>
+            <td>
+                <form th:action="@{/consumer/cart/remove}" method="post" class="d-inline">
+                    <input type="hidden" name="cartItemId" th:value="${item.id}">
+                    <button type="submit" class="logout-link-btn">Remove</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${cartItems == null or #lists.isEmpty(cartItems)}">
+            <td colspan="5" class="text-center">
+                Your cart is empty. <a th:href="@{/products}">Browse Products</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${cartItems != null and !#lists.isEmpty(cartItems)}">
+        <div class="text-end mb-3">
+            <strong style="font-size: 18px;">
+                Grand Total: <span th:text="'&#8377; ' + ${grandTotal}">&#8377; 85</span>
+            </strong>
+        </div>
+        <div class="text-center">
+            <a th:href="@{/orders/checkout}" class="btn-green px-4">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>

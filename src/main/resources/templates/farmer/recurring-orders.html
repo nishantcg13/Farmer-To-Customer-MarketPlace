@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Manage Recurring Orders')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <h2 class="mb-3">Manage Recurring Orders</h2>
+
+    <div th:if="${successMessage}" class="alert-success-box" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error-box" th:text="${errorMessage}"></div>
+
+    <table class="market-table">
+        <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Frequency</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="rec : ${recurringOrders}">
+            <td th:text="${rec.consumer.name}">Rohan Patil</td>
+            <td th:text="${rec.product.name}">Cow Milk</td>
+            <td th:text="${rec.quantity} + (${rec.product.unit != null} ? ' ' + ${rec.product.unit} : '')">1 litre</td>
+            <td th:text="${rec.frequency}">Daily</td>
+            <td>
+                <span class="status-badge"
+                      th:classappend="${rec.status == 'ACTIVE'} ? 'status-active' : 'status-stopped'"
+                      th:text="${rec.status}">Active</span>
+            </td>
+            <td>
+                <form th:if="${rec.status == 'ACTIVE'}" th:action="@{/farmer/recurring-orders/{id}/stop(id=${rec.id})}" method="post" class="d-inline">
+                    <button type="submit" class="logout-link-btn">Stop</button>
+                </form>
+                <span th:unless="${rec.status == 'ACTIVE'}">-</span>
+            </td>
+        </tr>
+        <tr th:if="${recurringOrders == null or #lists.isEmpty(recurringOrders)}">
+            <td colspan="6" class="text-center">No recurring order requests found.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>

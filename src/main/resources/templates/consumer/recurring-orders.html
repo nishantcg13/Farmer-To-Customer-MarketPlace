@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Daily Recurring Orders')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Daily Recurring Orders</h2>
+        <button type="button" class="btn-green" onclick="document.getElementById('newRecurringForm').classList.toggle('d-none')">
+            + Add Recurring Order
+        </button>
+    </div>
+
+    <div th:if="${successMessage}" class="alert-success-box" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error-box" th:text="${errorMessage}"></div>
+
+    <!-- Add Recurring Order Form -->
+    <div id="newRecurringForm" class="section-box d-none mb-3">
+        <h5 class="mb-2">Schedule New Recurring Order</h5>
+        <form th:action="@{/consumer/recurring-orders/add}" method="post" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label for="productId" class="form-label">Product</label>
+                <select id="productId" name="productId" class="form-select" required>
+                    <option value="">Select Product</option>
+                    <option th:each="p : ${products}" th:value="${p.id}" th:text="${p.name}">Cow Milk</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="quantity" class="form-label">Quantity</label>
+                <input type="number" id="quantity" name="quantity" value="1" min="1" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label for="frequency" class="form-label">Frequency</label>
+                <select id="frequency" name="frequency" class="form-select" required>
+                    <option value="DAILY">Daily</option>
+                    <option value="WEEKLY">Weekly</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn-green w-100">Save</button>
+            </div>
+        </form>
+    </div>
+
+    <table class="market-table">
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Frequency</th>
+            <th th:if="${hasNextDeliveryDate}">Next Delivery Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="rec, iter : ${recurringOrders}">
+            <td th:text="${iter.count}">1</td>
+            <td th:text="${rec.product.name}">Cow Milk</td>
+            <td>
+                <form th:action="@{/consumer/recurring-orders/edit}" method="post" class="d-flex align-items-center gap-1">
+                    <input type="hidden" name="recurringOrderId" th:value="${rec.id}">
+                    <input type="number" name="quantity" th:value="${rec.quantity}" min="1" class="form-control" style="width: 70px;">
+                    <button type="submit" class="btn-plain">Edit</button>
+                </form>
+            </td>
+            <td th:text="${rec.frequency}">Daily</td>
+            <td th:if="${hasNextDeliveryDate}" th:text="${rec.nextDeliveryDate != null ? #temporals.format(rec.nextDeliveryDate, 'dd MMM yyyy') : '-'}">19 Dec 2026</td>
+            <td>
+                <span class="status-badge"
+                      th:classappend="${rec.status == 'ACTIVE'} ? 'status-active' : 'status-stopped'"
+                      th:text="${rec.status}">Active</span>
+            </td>
+            <td>
+                <form th:if="${rec.status == 'ACTIVE'}" th:action="@{/consumer/recurring-orders/stop}" method="post" class="d-inline">
+                    <input type="hidden" name="recurringOrderId" th:value="${rec.id}">
+                    <button type="submit" class="logout-link-btn">Stop</button>
+                </form>
+                <span th:unless="${rec.status == 'ACTIVE'}">Stopped</span>
+            </td>
+        </tr>
+        <tr th:if="${recurringOrders == null or #lists.isEmpty(recurringOrders)}">
+            <td colspan="7" class="text-center">No recurring orders scheduled.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>
