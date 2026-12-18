@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Manage Products')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Manage Products</h2>
+        <a th:href="@{/farmer/products/add}" class="btn-green">Add New Product</a>
+    </div>
+
+    <div th:if="${successMessage}" class="alert-success-box" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error-box" th:text="${errorMessage}"></div>
+
+    <table class="market-table">
+        <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${products}">
+            <td th:text="${product.id}">1</td>
+            <td th:text="${product.name}">Tomato</td>
+            <td th:text="${product.category}">Vegetables</td>
+            <td th:text="'&#8377; ' + ${product.price} + (${product.unit != null} ? ' / ' + ${product.unit} : '')">&#8377; 30 / kg</td>
+            <td th:text="${product.stockQuantity} + (${product.unit != null} ? ' ' + ${product.unit} : '')">100 kg</td>
+            <td>
+                <a th:href="@{/farmer/products/edit/{id}(id=${product.id})}">Edit</a>
+                <span>|</span>
+                <form th:action="@{/farmer/products/delete/{id}(id=${product.id})}" method="post" class="d-inline"
+                      onsubmit="return confirm('Delete this product?');">
+                    <button type="submit" class="logout-link-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${products == null or #lists.isEmpty(products)}">
+            <td colspan="6" class="text-center">
+                No products listed yet. <a th:href="@{/farmer/products/add}">Add New Product</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>

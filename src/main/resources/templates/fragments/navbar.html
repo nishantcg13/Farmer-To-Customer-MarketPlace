@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="siteNavbar" class="nav-links">
+    <!-- Public / Unauthenticated Navigation -->
+    <th:block th:unless="${isAuthenticated}">
+        <a th:href="@{/}">Home</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/products}">Products</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/about}">About</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/login}">Login</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/register}">Register</a>
+    </th:block>
+
+    <!-- Consumer Navigation -->
+    <th:block th:if="${isAuthenticated and userRole == 'CONSUMER'}">
+        <a th:href="@{/consumer/dashboard}">Dashboard</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/products}">Products</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/consumer/orders}">Orders</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/consumer/wishlist}">Wishlist<span th:if="${wishlistCount != null}" th:text="' (' + ${wishlistCount} + ')'"></span></a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/consumer/cart}">Cart<span th:if="${cartCount != null}" th:text="' (' + ${cartCount} + ')'"></span></a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/consumer/profile}">Profile</a>
+        <span class="nav-sep">|</span>
+        <form th:action="@{/logout}" method="post" class="d-inline">
+            <button type="submit" class="logout-link-btn">Logout</button>
+        </form>
+    </th:block>
+
+    <!-- Farmer Navigation -->
+    <th:block th:if="${isAuthenticated and userRole == 'FARMER'}">
+        <a th:href="@{/farmer/dashboard}">Dashboard</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/farmer/products}">Products</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/farmer/orders}">Orders</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/farmer/profile}">Profile</a>
+        <span class="nav-sep">|</span>
+        <form th:action="@{/logout}" method="post" class="d-inline">
+            <button type="submit" class="logout-link-btn">Logout</button>
+        </form>
+    </th:block>
+
+    <!-- Admin / Fallback Authenticated Navigation -->
+    <th:block th:if="${isAuthenticated and userRole != 'CONSUMER' and userRole != 'FARMER'}">
+        <a th:href="@{/}">Home</a>
+        <span class="nav-sep">|</span>
+        <a th:href="@{/products}">Products</a>
+        <span class="nav-sep">|</span>
+        <form th:action="@{/logout}" method="post" class="d-inline">
+            <button type="submit" class="logout-link-btn">Logout</button>
+        </form>
+    </th:block>
+</nav>
+</body>
+</html>

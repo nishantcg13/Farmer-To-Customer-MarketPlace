@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Error')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <div class="alert-error-box mx-auto text-center" style="max-width: 520px; margin-top: 32px; padding: 24px;">
+        <h2 style="color: #900000;" class="mb-2">Error</h2>
+        <p class="mb-3" th:text="${errorMessage != null ? errorMessage : 'An unexpected error occurred. Please try again later.'}">
+            An unexpected error occurred. Please try again later.
+        </p>
+        <a th:href="@{/}">Back to Home</a>
+    </div>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Farmer Profile')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Farmer Profile</h2>
+        <span th:if="${verificationStatus != null}"
+              class="status-badge"
+              th:classappend="${verificationStatus.name() == 'APPROVED'} ? 'status-approved' :
+                              (${verificationStatus.name() == 'REJECTED'} ? 'status-rejected' : 'status-pending')"
+              th:text="'Verification: ' + ${verificationStatus}">Verification: PENDING</span>
+    </div>
+
+    <div th:if="${successMessage}" class="alert-success-box" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error-box" th:text="${errorMessage}"></div>
+
+    <div class="section-box mb-3" style="max-width: 620px;">
+        <h4 class="mb-3">Farm &amp; Address Details</h4>
+        <form th:action="@{/farmer/profile}" th:object="${farmerProfile}" method="post">
+            <div class="row mb-2 align-items-center">
+                <label for="farmerName" class="col-sm-4 form-label">Farmer / Farm Name</label>
+                <div class="col-sm-8">
+                    <input type="text" id="farmerName" th:field="*{farmerName}" class="form-control" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('farmerName')}" th:errors="*{farmerName}"></div>
+                </div>
+            </div>
+
+            <div class="row mb-2 align-items-center">
+                <label for="village" class="col-sm-4 form-label">Village</label>
+                <div class="col-sm-8">
+                    <input type="text" id="village" th:field="*{village}" class="form-control" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('village')}" th:errors="*{village}"></div>
+                </div>
+            </div>
+
+            <div class="row mb-2 align-items-center">
+                <label for="district" class="col-sm-4 form-label">District</label>
+                <div class="col-sm-8">
+                    <input type="text" id="district" th:field="*{district}" class="form-control" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('district')}" th:errors="*{district}"></div>
+                </div>
+            </div>
+
+            <div class="row mb-2 align-items-center">
+                <label for="state" class="col-sm-4 form-label">State</label>
+                <div class="col-sm-8">
+                    <input type="text" id="state" th:field="*{state}" class="form-control" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('state')}" th:errors="*{state}"></div>
+                </div>
+            </div>
+
+            <div class="row mb-3 align-items-center">
+                <label for="pincode" class="col-sm-4 form-label">PIN Code</label>
+                <div class="col-sm-8">
+                    <input type="text" id="pincode" th:field="*{pincode}" class="form-control" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('pincode')}" th:errors="*{pincode}"></div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn-green px-4">Save Profile</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="section-box" style="max-width: 620px;">
+        <h4 class="mb-3">Verification Documents</h4>
+        <form th:action="@{/farmer/verification-documents}" th:object="${documentRequest}" method="post" class="mb-3">
+            <div class="row g-2 align-items-end">
+                <div class="col-sm-4">
+                    <label for="documentType" class="form-label">Document Type</label>
+                    <select id="documentType" th:field="*{documentType}" class="form-select" required>
+                        <option value="">Select Type</option>
+                        <option value="AADHAARCARD">Aadhaar Card</option>
+                        <option value="PANCARD">PAN Card</option>
+                        <option value="PASSPORT">Passport</option>
+                    </select>
+                </div>
+                <div class="col-sm-5">
+                    <label for="documentUrl" class="form-label">Document URL</label>
+                    <input type="text" id="documentUrl" th:field="*{documentUrl}" class="form-control" required>
+                </div>
+                <div class="col-sm-3">
+                    <button type="submit" class="btn-light-green w-100">Upload</button>
+                </div>
+            </div>
+        </form>
+
+        <table class="market-table mb-0" th:if="${documents != null and !#lists.isEmpty(documents)}">
+            <thead>
+            <tr>
+                <th>Document Type</th>
+                <th>Document URL</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="doc : ${documents}">
+                <td th:text="${doc.documentType}">AADHAARCARD</td>
+                <td th:text="${doc.documentUrl}">https://...</td>
+                <td>
+                    <span class="status-badge"
+                          th:classappend="${doc.verificationStatus.name() == 'APPROVED'} ? 'status-approved' :
+                                          (${doc.verificationStatus.name() == 'REJECTED'} ? 'status-rejected' : 'status-pending')"
+                          th:text="${doc.verificationStatus}">PENDING</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>

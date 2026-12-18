@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Farmer Dashboard')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <h2 class="mb-3">Farmer Dashboard</h2>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="summary-card">
+                <div class="summary-card-title">My Products</div>
+                <div class="summary-card-count" th:text="'(' + (${productCount != null ? productCount : 0}) + ' items)'">(0 items)</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="summary-card">
+                <div class="summary-card-title">Orders</div>
+                <div class="summary-card-count" th:text="'(' + (${orderCount != null ? orderCount : 0}) + ' orders)'">(0 orders)</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="summary-card">
+                <div class="summary-card-title">Recurring</div>
+                <div class="summary-card-count" th:text="'(' + (${recurringCount != null ? recurringCount : 0}) + ' active)'">(0 active)</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-box">
+        <h4 class="mb-2">Quick Actions</h4>
+        <ul class="mb-0">
+            <li><a th:href="@{/farmer/products/add}">Add New Product</a></li>
+            <li><a th:href="@{/farmer/products}">Manage Products</a></li>
+            <li><a th:href="@{/farmer/orders}">View Orders</a></li>
+            <li><a th:href="@{/farmer/recurring-orders}">Manage Recurring Orders</a></li>
+            <li><a th:href="@{/farmer/profile}">Update Profile</a></li>
+        </ul>
+    </div>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>
