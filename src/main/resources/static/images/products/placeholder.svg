@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
-  <rect width="160" height="120" fill="#E8F5E4" stroke="#A5B5A5" stroke-width="2"/>
-  <path d="M98 34C74 34 56 49 56 71c0 5 1 9 3 12 3-2 7-3 11-3 22 0 34-18 28-46z" fill="#6BB356" stroke="#064D19" stroke-width="2"/>
-  <path d="M59 83C67 69 78 56 93 43" fill="none" stroke="#064D19" stroke-width="2" stroke-linecap="round"/>
-  <text x="80" y="106" text-anchor="middle" font-family="Times New Roman, serif" font-size="12" fill="#064D19">Fresh Farm Product</text>
-</svg>
