@@ -4,7 +4,7 @@ package com.cdac.entity;
 import java.time.LocalDateTime;
 
 import com.cdac.common.enums.ShipmentStatus;
-import com.cdac.order.entity.Order;
+import com.cdac.entity.Order;
 
 import jakarta.persistence.*;
 

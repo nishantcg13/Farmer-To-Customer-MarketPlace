@@ -3,8 +3,8 @@ package com.cdac.dto.payment;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import com.cdac.order.entity.Order.PaymentMethod;
-import com.cdac.order.entity.Order.PaymentStatus;
+import com.cdac.entity.Order.PaymentMethod;
+import com.cdac.entity.Order.PaymentStatus;
 
 public record PaymentResponse(
     Long id,

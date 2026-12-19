@@ -13,9 +13,9 @@ import com.cdac.dto.review.ReviewRequest;
 import com.cdac.dto.review.ReviewResponse;
 import com.cdac.dto.review.ReviewUpdateRequest;
 import com.cdac.entity.Review;
-import com.cdac.order.entity.Order;
-import com.cdac.order.entity.Order.OrderStatus;
-import com.cdac.order.entity.OrderItem;
+import com.cdac.entity.Order;
+import com.cdac.entity.Order.OrderStatus;
+import com.cdac.entity.OrderItem;
 import com.cdac.repository.ReviewRepository;
 import com.cdac.service.ReviewService;
 

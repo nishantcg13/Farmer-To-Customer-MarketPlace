@@ -3,7 +3,7 @@ package com.cdac.entity;
 
 import java.time.LocalDateTime;
 
-import com.cdac.order.entity.OrderItem;
+import com.cdac.entity.OrderItem;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;

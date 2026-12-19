@@ -4,9 +4,9 @@ package com.cdac.entity;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import com.cdac.order.entity.Order;
-import com.cdac.order.entity.Order.PaymentMethod;
-import com.cdac.order.entity.Order.PaymentStatus;
+import com.cdac.entity.Order;
+import com.cdac.entity.Order.PaymentMethod;
+import com.cdac.entity.Order.PaymentStatus;
 
 import jakarta.persistence.*;
 

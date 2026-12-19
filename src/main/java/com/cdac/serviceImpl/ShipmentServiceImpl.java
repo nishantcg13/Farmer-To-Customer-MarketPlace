@@ -13,12 +13,12 @@ import com.cdac.dto.shipment.ShipmentRequest;
 import com.cdac.dto.shipment.ShipmentResponse;
 import com.cdac.dto.shipment.ShipmentStatusRequest;
 import com.cdac.entity.Shipment;
-import com.cdac.order.entity.Order;
-import com.cdac.order.entity.Order.OrderStatus;
-import com.cdac.order.entity.Order.DeliveryType;
-import com.cdac.order.entity.Order.PaymentMethod;
-import com.cdac.order.entity.Order.PaymentStatus;
-import com.cdac.order.repository.OrderRepository;
+import com.cdac.entity.Order;
+import com.cdac.entity.Order.OrderStatus;
+import com.cdac.entity.Order.DeliveryType;
+import com.cdac.entity.Order.PaymentMethod;
+import com.cdac.entity.Order.PaymentStatus;
+import com.cdac.repository.OrderRepository;
 import com.cdac.repository.ShipmentRepository;
 import com.cdac.service.ShipmentService;
 @Service

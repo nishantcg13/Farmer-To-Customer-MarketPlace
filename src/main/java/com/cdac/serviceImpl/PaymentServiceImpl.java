@@ -14,11 +14,11 @@ import org.springframework.web.server.ResponseStatusException;
 import com.cdac.dto.payment.PaymentRequest;
 import com.cdac.dto.payment.PaymentResponse;
 import com.cdac.entity.Payment;
-import com.cdac.order.entity.Order;
-import com.cdac.order.entity.Order.OrderStatus;
-import com.cdac.order.entity.Order.PaymentMethod;
-import com.cdac.order.entity.Order.PaymentStatus;
-import com.cdac.order.repository.OrderRepository;
+import com.cdac.entity.Order;
+import com.cdac.entity.Order.OrderStatus;
+import com.cdac.entity.Order.PaymentMethod;
+import com.cdac.entity.Order.PaymentStatus;
+import com.cdac.repository.OrderRepository;
 import com.cdac.repository.PaymentRepository;
 import com.cdac.service.PaymentService;
 
