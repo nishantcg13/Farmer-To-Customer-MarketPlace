@@ -1,4 +1,5 @@
-package com.cdac.service;
+
+package com.cdac.serviceimpl;
 
 import com.cdac.dto.OrderDtos.*;
 import com.cdac.entity.Order;
@@ -7,6 +8,7 @@ import com.cdac.entity.RecurringOrder;
 import com.cdac.entity.Order.DeliveryType;
 import com.cdac.entity.Order.OrderStatus;
 import com.cdac.repository.OrderRepository;
+import com.cdac.service.OrderGateway;
 import com.cdac.service.OrderGateway.ProductDetails;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -27,15 +29,15 @@ public class OrderService {
     private final BigDecimal homeDeliveryCharge;
 
     public OrderService(OrderRepository orderRepository,
-                        OrderGateway gateway,
-                        @Value("${marketplace.delivery-charge:0.00}") BigDecimal homeDeliveryCharge) {
+            OrderGateway gateway,
+            @Value("${marketplace.delivery-charge:0.00}") BigDecimal homeDeliveryCharge) {
         this.orderRepository = orderRepository;
         this.gateway = gateway;
         this.homeDeliveryCharge = homeDeliveryCharge;
     }
 
     // ------------------------------------------------------------------
-    //  Place order (POST /orders)
+    // Place order (POST /orders)
     // ------------------------------------------------------------------
 
     public OrderResponse placeOrder(Long consumerId, PlaceOrderRequest request) {
@@ -59,7 +61,10 @@ public class OrderService {
         return toResponse(orderRepository.save(order));
     }
 
-    /** Used by the recurring-delivery job. Stock has already been reserved by the caller. */
+    /**
+     * Used by the recurring-delivery job. Stock has already been reserved by the
+     * caller.
+     */
     public Order createRecurringDelivery(RecurringOrder plan, ProductDetails product) {
 
         Order order = Order.create(plan.getConsumerId(), plan.getDeliveryType(),
@@ -72,7 +77,10 @@ public class OrderService {
         return orderRepository.save(order);
     }
 
-    /** Shared by one-time and recurring orders: HOME_DELIVERY needs a verified address. */
+    /**
+     * Shared by one-time and recurring orders: HOME_DELIVERY needs a verified
+     * address.
+     */
     public String resolveAddress(Long consumerId, DeliveryType type, Long addressId) {
         if (type == DeliveryType.FARM_PICKUP) {
             return "FARM_PICKUP";
@@ -89,7 +97,7 @@ public class OrderService {
     }
 
     // ------------------------------------------------------------------
-    //  Consumer views
+    // Consumer views
     // ------------------------------------------------------------------
 
     @Transactional(readOnly = true)
@@ -122,7 +130,7 @@ public class OrderService {
     }
 
     // ------------------------------------------------------------------
-    //  Farmer views (a farmer only ever sees their own items)
+    // Farmer views (a farmer only ever sees their own items)
     // ------------------------------------------------------------------
 
     @Transactional(readOnly = true)
@@ -137,7 +145,7 @@ public class OrderService {
     }
 
     // ------------------------------------------------------------------
-    //  Status update (PATCH /orders/{id}/status) - farmer fulfilment
+    // Status update (PATCH /orders/{id}/status) - farmer fulfilment
     // ------------------------------------------------------------------
 
     public OrderResponse updateStatus(Long orderId, Long farmerId, OrderStatus newStatus) {
@@ -171,7 +179,7 @@ public class OrderService {
     }
 
     // ------------------------------------------------------------------
-    //  Cancel (PUT /orders/{id}/cancel) - consumer owner OR a farmer on the order
+    // Cancel (PUT /orders/{id}/cancel) - consumer owner OR a farmer on the order
     // ------------------------------------------------------------------
 
     public OrderResponse cancelOrder(Long orderId, Long consumerId, Long farmerId) {
@@ -199,7 +207,7 @@ public class OrderService {
     }
 
     // ------------------------------------------------------------------
-    //  helpers
+    // helpers
     // ------------------------------------------------------------------
 
     private BigDecimal deliveryChargeFor(DeliveryType type) {

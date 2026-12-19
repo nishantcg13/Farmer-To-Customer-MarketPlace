@@ -5,7 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import com.cdac.service.RecurringOrderService;
+import com.cdac.serviceimpl.RecurringOrderService;
 
 import java.util.List;
 

@@ -1,7 +1,7 @@
 package com.cdac.controller;
 
 import com.cdac.dto.OrderDtos.*;
-import com.cdac.service.OrderService;
+import com.cdac.serviceimpl.OrderService;
 
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;

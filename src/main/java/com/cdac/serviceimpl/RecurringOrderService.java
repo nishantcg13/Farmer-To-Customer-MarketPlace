@@ -1,4 +1,5 @@
-package com.cdac.service;
+
+package com.cdac.serviceimpl;
 
 import com.cdac.dto.OrderDtos.CreateRecurringRequest;
 import com.cdac.dto.OrderDtos.RecurringOrderResponse;
@@ -10,6 +11,7 @@ import com.cdac.entity.RecurringOrder.Frequency;
 import com.cdac.entity.RecurringOrder.RecurringStatus;
 import com.cdac.repository.OrderRepository;
 import com.cdac.repository.RecurringOrderRepository;
+import com.cdac.service.OrderGateway;
 import com.cdac.service.OrderGateway.ProductDetails;
 
 import org.springframework.http.HttpStatus;
@@ -30,9 +32,9 @@ public class RecurringOrderService {
     private final OrderGateway gateway;
 
     public RecurringOrderService(RecurringOrderRepository recurringRepository,
-                                 OrderRepository orderRepository,
-                                 OrderService orderService,
-                                 OrderGateway gateway) {
+            OrderRepository orderRepository,
+            OrderService orderService,
+            OrderGateway gateway) {
         this.recurringRepository = recurringRepository;
         this.orderRepository = orderRepository;
         this.orderService = orderService;
@@ -40,7 +42,7 @@ public class RecurringOrderService {
     }
 
     // ------------------------------------------------------------------
-    //  Customer operations
+    // Customer operations
     // ------------------------------------------------------------------
 
     public RecurringOrderResponse create(Long consumerId, CreateRecurringRequest r) {
@@ -155,7 +157,8 @@ public class RecurringOrderService {
         }
         plan.setStatus(RecurringStatus.ACTIVE);
 
-        // Deliveries missed while paused are not back-filled: jump to the next date from today
+        // Deliveries missed while paused are not back-filled: jump to the next date
+        // from today
         while (plan.getStatus() == RecurringStatus.ACTIVE && plan.getNextOrderDate().isBefore(LocalDate.now())) {
             plan.advanceSchedule();
         }
@@ -181,7 +184,7 @@ public class RecurringOrderService {
     }
 
     // ------------------------------------------------------------------
-    //  Farmer view: upcoming recurring demand for this farmer's products
+    // Farmer view: upcoming recurring demand for this farmer's products
     // ------------------------------------------------------------------
 
     @Transactional(readOnly = true)
@@ -193,7 +196,8 @@ public class RecurringOrderService {
     }
 
     // ------------------------------------------------------------------
-    //  Scheduler operations (called by RecurringOrderScheduler, one plan per transaction)
+    // Scheduler operations (called by RecurringOrderScheduler, one plan per
+    // transaction)
     // ------------------------------------------------------------------
 
     /** Ids of ACTIVE plans whose delivery date has arrived. */
@@ -205,9 +209,12 @@ public class RecurringOrderService {
     }
 
     /**
-     * Creates the normal Order for ONE due plan, reserves stock and moves to the next date.
-     * If stock/product validation fails the exception propagates, so the whole transaction
-     * (including any partial stock reservation) rolls back - see recordMissedDelivery.
+     * Creates the normal Order for ONE due plan, reserves stock and moves to the
+     * next date.
+     * If stock/product validation fails the exception propagates, so the whole
+     * transaction
+     * (including any partial stock reservation) rolls back - see
+     * recordMissedDelivery.
      */
     public void generateDueOrder(Long planId) {
 
@@ -229,7 +236,10 @@ public class RecurringOrderService {
         recurringRepository.save(plan);
     }
 
-    /** Records WHY a delivery was not created (e.g. out of stock) and moves past that date. */
+    /**
+     * Records WHY a delivery was not created (e.g. out of stock) and moves past
+     * that date.
+     */
     public void recordMissedDelivery(Long planId, String reason) {
         recurringRepository.findById(planId).ifPresent(plan -> {
             plan.setLastFailureReason(plan.getNextOrderDate() + ": " + reason);
@@ -239,7 +249,7 @@ public class RecurringOrderService {
     }
 
     // ------------------------------------------------------------------
-    //  helpers
+    // helpers
     // ------------------------------------------------------------------
 
     private void checkInterval(Frequency frequency, Integer intervalDays) {
