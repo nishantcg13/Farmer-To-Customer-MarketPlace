@@ -1,0 +1,396 @@
+/* Farmer to Consumer Marketplace - Traditional Minimal Stylesheet */
+
+:root {
+    --bs-body-font-family: "Times New Roman", Times, serif;
+    --bs-body-bg: #FFFFFF;
+    --bs-body-color: #111111;
+    --primary-green: #064D19;
+    --secondary-green: #176B2C;
+    --light-green: #E8F5E4;
+    --btn-light-green: #D8F5CE;
+    --border-color: #A5B5A5;
+    --link-blue: #0000EE;
+}
+
+* {
+    box-shadow: none !important;
+}
+
+html, body {
+    background-color: #FFFFFF;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+.page-wrapper {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    background-color: #FFFFFF;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: #064D19;
+    font-weight: bold;
+    font-family: "Times New Roman", Times, serif;
+}
+
+/* Traditional Blue Underlined Links */
+a {
+    color: #0000EE;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #0000AA;
+}
+
+/* Header & Navigation */
+.site-header {
+    padding: 8px 0 10px 0;
+    border-bottom: 2px solid #064D19;
+    margin-bottom: 16px;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.brand-title {
+    color: #064D19;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.brand-subtitle {
+    color: #111111;
+    font-size: 13px;
+    font-style: italic;
+    margin: 2px 0 0 0;
+}
+
+.nav-links {
+    font-size: 15px;
+    text-align: right;
+}
+
+.nav-links a {
+    color: #0000EE;
+    text-decoration: underline;
+    margin: 0 3px;
+}
+
+.nav-sep {
+    color: #555555;
+}
+
+.logout-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #0000EE;
+    text-decoration: underline;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1.5px solid #176B2C;
+    margin-top: 28px;
+    padding-top: 10px;
+    padding-bottom: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #111111;
+}
+
+/* Content Boxes & Sections */
+.welcome-box {
+    background-color: #E8F5E4;
+    border: 1px solid #C8DEC0;
+    padding: 22px 18px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.section-box {
+    background-color: #FFFFFF;
+    border: 1px solid #A5B5A5;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+
+.highlight-box {
+    background-color: #E8F5E4;
+    border: 1px solid #A5B5A5;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.summary-card {
+    background-color: #E8F5E4;
+    border: 1px solid #A5B5A5;
+    padding: 12px 14px;
+    text-align: center;
+    border-radius: 2px;
+}
+
+.summary-card-title {
+    color: #064D19;
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.summary-card-count {
+    color: #111111;
+    font-size: 15px;
+}
+
+/* Product Cards */
+.product-card {
+    border: 1px solid #A5B5A5;
+    background-color: #FFFFFF;
+    padding: 10px;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card-img {
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 8px;
+    background-color: #FFFFFF;
+}
+
+.product-title {
+    color: #064D19;
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.product-price {
+    font-weight: bold;
+    color: #111111;
+    margin-bottom: 4px;
+}
+
+.product-detail-img {
+    width: 100%;
+    max-width: 280px;
+    height: 230px;
+    object-fit: contain;
+    border: 1px solid #A5B5A5;
+    padding: 6px;
+    background-color: #FFFFFF;
+}
+
+/* Buttons */
+.btn-green {
+    background-color: #176B2C;
+    color: #FFFFFF !important;
+    border: 1px solid #064D19;
+    border-radius: 2px;
+    padding: 5px 14px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    text-decoration: none !important;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-green:hover {
+    background-color: #064D19;
+    color: #FFFFFF !important;
+}
+
+.btn-light-green {
+    background-color: #D8F5CE;
+    color: #064D19 !important;
+    border: 1px solid #176B2C;
+    border-radius: 2px;
+    padding: 4px 12px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    text-decoration: none !important;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-light-green:hover {
+    background-color: #C4EBB7;
+    color: #064D19 !important;
+}
+
+.btn-plain {
+    background-color: #FFFFFF;
+    color: #111111 !important;
+    border: 1px solid #A5B5A5;
+    border-radius: 2px;
+    padding: 4px 12px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    text-decoration: none !important;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-plain:hover {
+    background-color: #F4F4F4;
+}
+
+/* Forms */
+.form-control, .form-select {
+    border: 1px solid #A5B5A5;
+    border-radius: 2px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 15px;
+    color: #111111;
+    background-color: #FFFFFF;
+    padding: 5px 8px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #176B2C;
+    outline: none;
+    box-shadow: none;
+}
+
+.form-label {
+    font-weight: bold;
+    color: #111111;
+    margin-bottom: 4px;
+}
+
+.auth-box {
+    max-width: 440px;
+    margin: 24px auto;
+    border: 1px solid #A5B5A5;
+    padding: 20px 24px;
+    background-color: #FFFFFF;
+}
+
+/* Tables */
+.market-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #A5B5A5;
+    background-color: #FFFFFF;
+    margin-bottom: 14px;
+}
+
+.market-table th {
+    background-color: #E8F5E4;
+    color: #064D19;
+    font-weight: bold;
+    border: 1px solid #A5B5A5;
+    padding: 7px 10px;
+    text-align: left;
+}
+
+.market-table td {
+    border: 1px solid #C8D6C8;
+    padding: 7px 10px;
+    vertical-align: middle;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 13px;
+    border: 1px solid #A5B5A5;
+    border-radius: 2px;
+}
+
+.status-delivered, .status-active, .status-approved {
+    background-color: #D8F5CE;
+    color: #064D19;
+}
+
+.status-shipped {
+    background-color: #DCEEFF;
+    color: #0B4F8A;
+    border-color: #9EC5E8;
+}
+
+.status-processing, .status-pending {
+    background-color: #FFF4CC;
+    color: #7A5C00;
+    border-color: #E0C97A;
+}
+
+.status-stopped, .status-cancelled, .status-rejected {
+    background-color: #FADBD8;
+    color: #7B1F1F;
+    border-color: #DF9E9E;
+}
+
+/* Alerts & Errors */
+.alert-error-box {
+    background-color: #FADBD8;
+    border: 1px solid #DF9E9E;
+    color: #7B1F1F;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+
+.alert-success-box {
+    background-color: #E8F5E4;
+    border: 1px solid #176B2C;
+    color: #064D19;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+
+.field-error {
+    color: #A91B1B;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.breadcrumb-bar {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.review-card {
+    border-bottom: 1px solid #C8D6C8;
+    padding: 8px 0;
+}
+
+.star-rating {
+    color: #D4A017;
+    font-size: 15px;
+}
+
+.demo-notice {
+    background-color: #FFF4CC;
+    border: 1px solid #E0C97A;
+    color: #5C4500;
+    padding: 8px 12px;
+    font-size: 14px;
+    margin-top: 12px;
+}

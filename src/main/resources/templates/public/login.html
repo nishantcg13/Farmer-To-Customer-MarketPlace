@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Login')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <div class="auth-box">
+        <h2 class="text-center mb-3">Login</h2>
+
+        <div th:if="${param.error}" class="alert-error-box">
+            Invalid email or password. Please try again.
+        </div>
+        <div th:if="${param.logout}" class="alert-success-box">
+            You have been logged out successfully.
+        </div>
+        <div th:if="${param.registered}" class="alert-success-box">
+            Registration successful. Please login with your credentials.
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-control" required autofocus>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-control" required>
+            </div>
+            <div class="text-center mb-3">
+                <button type="submit" class="btn-green px-4">Login</button>
+            </div>
+        </form>
+
+        <p class="text-center mb-0">
+            Don't have an account? <a th:href="@{/register}">Register</a>
+        </p>
+    </div>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>

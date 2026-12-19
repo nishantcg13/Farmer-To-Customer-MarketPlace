@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('My Wishlist')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <h2 class="mb-3">My Wishlist</h2>
+
+    <div th:if="${successMessage}" class="alert-success-box" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error-box" th:text="${errorMessage}"></div>
+
+    <table class="market-table">
+        <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Farmer</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${wishlistItems}">
+            <td>
+                <a th:href="@{/products/{id}(id=${item.product.id})}" th:text="${item.product.name}">Tomato</a>
+            </td>
+            <td th:text="'&#8377; ' + ${item.product.price} + (${item.product.unit != null} ? ' / ' + ${item.product.unit} : '')">&#8377; 30 / kg</td>
+            <td th:text="${item.product.farmerName}">Patil Farms</td>
+            <td>
+                <form th:action="@{/consumer/cart/add}" method="post" class="d-inline me-2">
+                    <input type="hidden" name="productId" th:value="${item.product.id}">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-light-green">Add to Cart</button>
+                </form>
+                <form th:action="@{/consumer/wishlist/remove}" method="post" class="d-inline">
+                    <input type="hidden" name="wishlistItemId" th:value="${item.id}">
+                    <button type="submit" class="logout-link-btn">Remove</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${wishlistItems == null or #lists.isEmpty(wishlistItems)}">
+            <td colspan="4" class="text-center">
+                Your wishlist is empty. <a th:href="@{/products}">Browse Products</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>
