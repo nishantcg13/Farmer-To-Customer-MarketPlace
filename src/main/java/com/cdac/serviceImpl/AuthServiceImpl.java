@@ -20,13 +20,13 @@ import java.time.LocalDateTime;
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder =
-            new BCryptPasswordEncoder();
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     private final JwtTokenHelper jwtTokenHelper;
     private final RefreshTokenService refreshTokenService;
     private final RefreshTokenRepository refreshTokenRepository;
 
-    public AuthServiceImpl(UserRepository userRepository, JwtTokenHelper jwtTokenHelper, RefreshTokenService refreshTokenService, RefreshTokenRepository refreshTokenRepository) {
+    public AuthServiceImpl(UserRepository userRepository, JwtTokenHelper jwtTokenHelper,
+            RefreshTokenService refreshTokenService, RefreshTokenRepository refreshTokenRepository) {
         this.userRepository = userRepository;
         this.jwtTokenHelper = jwtTokenHelper;
         this.refreshTokenService = refreshTokenService;
@@ -35,7 +35,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void register(RegisterRequest request) {
-        if(userRepository.existsByEmail(request.getEmail())){
+        if (userRepository.existsByEmail(request.getEmail())) {
             throw new RuntimeException("Email already registered");
         }
 
@@ -58,23 +58,21 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public LoginResponse login(LoginRequest request) {
-        User user = userRepository.findByEmail(request.getEmail()).orElseThrow(() -> new RuntimeException("User Not Found!"));
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new RuntimeException("User Not Found!"));
 
         if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
             throw new RuntimeException("Invalid email or password");
         }
 
-        String accessToken =
-                jwtTokenHelper.generateToken(user.getEmail());
+        String accessToken = jwtTokenHelper.generateToken(user.getEmail());
 
-        RefreshToken refreshToken =
-                refreshTokenService.createRefreshToken(user);
+        RefreshToken refreshToken = refreshTokenService.createRefreshToken(user);
 
         return new LoginResponse(
                 "Login successful",
                 accessToken,
-                refreshToken.getToken()
-        );
+                refreshToken.getToken());
     }
 
     @Override
@@ -82,21 +80,18 @@ public class AuthServiceImpl implements AuthService {
 
         RefreshToken token = refreshTokenRepository
                 .findByToken(refreshToken)
-                .orElseThrow(() ->
-                        new RuntimeException("Invalid refresh token"));
+                .orElseThrow(() -> new RuntimeException("Invalid refresh token"));
 
         refreshTokenService.verifyExpiration(token);
 
         User user = token.getUser();
 
-        String newAccessToken =
-                jwtTokenHelper.generateToken(user.getEmail());
+        String newAccessToken = jwtTokenHelper.generateToken(user.getEmail());
 
         return new LoginResponse(
                 "Token refreshed successfully",
                 newAccessToken,
-                refreshToken
-        );
+                refreshToken);
     }
 
     @Override
@@ -104,8 +99,7 @@ public class AuthServiceImpl implements AuthService {
 
         RefreshToken token = refreshTokenRepository
                 .findByToken(refreshToken)
-                .orElseThrow(() ->
-                        new RuntimeException("Invalid refresh token"));
+                .orElseThrow(() -> new RuntimeException("Invalid refresh token"));
 
         refreshTokenRepository.delete(token);
     }

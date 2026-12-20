@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: head('Pending Farmers')}"></head>
+<body>
+<div class="page-wrapper">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+
+    <h2 class="mb-3">Admin - Pending Farmer Verifications</h2>
+
+    <div th:if="${successMessage}" class="alert-success-box" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert-error-box" th:text="${errorMessage}"></div>
+
+    <table class="market-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Farmer Name</th>
+            <th>Location</th>
+            <th>Documents</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="farmer : ${pendingFarmers}">
+            <td th:text="${farmer.id}">1</td>
+            <td th:text="${farmer.farmerName}">Patil Farms</td>
+            <td th:text="${farmer.village} + ', ' + ${farmer.district} + ', ' + ${farmer.state} + ' - ' + ${farmer.pincode}">
+                Kharghar, Raigad, Maharashtra - 410210
+            </td>
+            <td>
+                <div th:if="${docsByFarmer[farmer.id] != null and !#lists.isEmpty(docsByFarmer[farmer.id])}">
+                    <div th:each="doc : ${docsByFarmer[farmer.id]}" class="small mb-1">
+                        <strong th:text="${doc.documentType}">AADHAARCARD</strong>:
+                        <a th:href="${doc.documentUrl}" target="_blank" th:text="${doc.documentUrl}">View Document</a>
+                    </div>
+                </div>
+                <span th:if="${docsByFarmer[farmer.id] == null or #lists.isEmpty(docsByFarmer[farmer.id])}" class="small">
+                    No documents uploaded
+                </span>
+            </td>
+            <td>
+                <span class="status-badge status-pending" th:text="${farmer.verificationStatus}">PENDING</span>
+            </td>
+            <td>
+                <div class="d-flex gap-2">
+                    <form th:action="@{/admin/farmers/{id}/verify(id=${farmer.id})}" method="post" class="d-inline">
+                        <input type="hidden" name="status" value="APPROVED">
+                        <button type="submit" class="btn-light-green">Approve</button>
+                    </form>
+                    <form th:action="@{/admin/farmers/{id}/verify(id=${farmer.id})}" method="post" class="d-inline">
+                        <input type="hidden" name="status" value="REJECTED">
+                        <button type="submit" class="btn-plain">Reject</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        <tr th:if="${pendingFarmers == null or #lists.isEmpty(pendingFarmers)}">
+            <td colspan="6" class="text-center">No pending farmer verification requests.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+</div>
+</body>
+</html>

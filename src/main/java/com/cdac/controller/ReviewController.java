@@ -1,139 +1,88 @@
 package com.cdac.controller;
 
-import java.util.List;
-import java.util.Map;
-import java.security.Principal;
-
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
-
 import com.cdac.dto.review.ReviewRequest;
 import com.cdac.dto.review.ReviewResponse;
 import com.cdac.dto.review.ReviewUpdateRequest;
+import com.cdac.entity.Product;
+import com.cdac.entity.User;
+import com.cdac.repository.ProductRepository;
+import com.cdac.repository.ReviewRepository;
+import com.cdac.repository.UserRepository;
 import com.cdac.service.ReviewService;
-
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-@RestController
-@RequestMapping("/api/reviews")
+import java.security.Principal;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Controller
 public class ReviewController {
 
     private final ReviewService reviewService;
+    private final ReviewRepository reviewRepository;
+    private final ProductRepository productRepository;
+    private final UserRepository userRepository;
 
-    public ReviewController(ReviewService reviewService) {
+    public ReviewController(
+            ReviewService reviewService,
+            ReviewRepository reviewRepository,
+            ProductRepository productRepository,
+            UserRepository userRepository) {
         this.reviewService = reviewService;
+        this.reviewRepository = reviewRepository;
+        this.productRepository = productRepository;
+        this.userRepository = userRepository;
     }
 
-    // Add review
-    @PostMapping
-    public ResponseEntity<ReviewResponse> addReview(
-            Principal principal,
-            @Valid @RequestBody ReviewRequest request) {
+    // ==================== THYMELEAF PRODUCT REVIEWS PAGE ====================
 
-        Long consumerId = getConsumerId(principal);
+    @GetMapping("/reviews/product/{id}")
+    public String productReviewsPage(@PathVariable Long id, Model model) {
+        Product product = productRepository.findById(id).orElseThrow();
+        List<Map<String, Object>> list = reviewRepository.findByProductId(id).stream()
+                .map(r -> {
+                    String name = userRepository.findById(r.getConsumerId()).map(User::getName).orElse("Customer");
+                    Map<String, Object> m = new HashMap<>();
+                    m.put("id", r.getId());
+                    m.put("customerName", name);
+                    m.put("rating", r.getRating());
+                    m.put("comment", r.getComment());
+                    m.put("createdAt", r.getCreatedAt());
+                    return m;
+                })
+                .toList();
 
-        ReviewResponse response =
-                reviewService.addReview(consumerId, request);
-
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(response);
+        model.addAttribute("product", Map.of("id", product.getId(), "name", product.getName()));
+        model.addAttribute("reviews", list);
+        model.addAttribute("reviewRequest", Map.of("rating", 5, "comment", ""));
+        return "reviews/product-reviews";
     }
 
-    // Update review
-    @PutMapping("/{reviewId}")
-    public ResponseEntity<ReviewResponse> updateReview(
-            Principal principal,
-            @PathVariable Long reviewId,
-            @Valid @RequestBody ReviewUpdateRequest request) {
-
-        Long consumerId = getConsumerId(principal);
-
-        ReviewResponse response =
-                reviewService.updateReview(
-                        consumerId, reviewId, request);
-
-        return ResponseEntity.ok(response);
-    }
-
-    // Delete review
-    @DeleteMapping("/{reviewId}")
-    public ResponseEntity<Void> deleteReview(
-            Principal principal,
-            @PathVariable Long reviewId) {
-
-        Long consumerId = getConsumerId(principal);
-
-        reviewService.deleteReview(consumerId, reviewId);
-
-        return ResponseEntity.noContent().build();
-    }
-
-    // Get customer's own reviews
-    @GetMapping("/my")
-    public ResponseEntity<List<ReviewResponse>> getMyReviews(
-            Principal principal) {
-
-        Long consumerId = getConsumerId(principal);
-
-        return ResponseEntity.ok(
-                reviewService.getMyReviews(consumerId));
-    }
-
-    // Get product reviews
-    @GetMapping("/product/{productId}")
-    public ResponseEntity<List<ReviewResponse>> getProductReviews(
-            @PathVariable Long productId) {
-
-        return ResponseEntity.ok(
-                reviewService.getProductReviews(productId));
-    }
-
-    // Get farmer reviews
-    @GetMapping("/farmer/{farmerId}")
-    public ResponseEntity<List<ReviewResponse>> getFarmerReviews(
-            @PathVariable Long farmerId) {
-
-        return ResponseEntity.ok(
-                reviewService.getFarmerReviews(farmerId));
-    }
-
-    // Get average rating and review count
-    @GetMapping("/product/{productId}/rating")
-    public ResponseEntity<Map<String, Object>> getRating(
-            @PathVariable Long productId) {
-
-        Double averageRating =
-                reviewService.getAverageRating(productId);
-
-        long reviewCount =
-                reviewService.getReviewCount(productId);
-
-        return ResponseEntity.ok(Map.of(
-                "productId", productId,
-                "averageRating", averageRating,
-                "reviewCount", reviewCount
-        ));
-    }
-
-    // Extract authenticated consumer ID
-    private Long getConsumerId(Principal principal) {
-
-        if (principal == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Authentication required");
-        }
-
-        try {
-            return Long.valueOf(principal.getName());
-
-        } catch (NumberFormatException e) {
-
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Unable to resolve authenticated user ID");
-        }
+    @PostMapping("/reviews/product/{id}/add")
+    public String addReviewPage(@PathVariable Long id,
+                                @RequestParam int rating,
+                                @RequestParam String comment,
+                                HttpSession session,
+                                RedirectAttributes ra) {
+        if (session.getAttribute("userId") == null) return "redirect:/login";
+        ra.addFlashAttribute("errorMessage",
+                "Reviews can be submitted for delivered order items via /api/reviews.");
+        return "redirect:/reviews/product/" + id;
     }
 }

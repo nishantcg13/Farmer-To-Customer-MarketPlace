@@ -39,10 +39,10 @@
     <!-- Add Review Form -->
     <div class="section-box">
         <h4 class="mb-2">Add Your Review</h4>
-        <form th:action="@{/reviews/product/{id}/add(id=${product.id})}" th:object="${reviewRequest}" method="post">
+        <form th:action="@{/reviews/product/{id}/add(id=${product.id})}" method="post">
             <div class="mb-2">
                 <label for="rating" class="form-label">Rating</label>
-                <select id="rating" th:field="*{rating}" class="form-select" style="max-width: 180px;" required>
+                <select id="rating" name="rating" class="form-select" style="max-width: 180px;" required>
                     <option value="5">5 - Excellent</option>
                     <option value="4">4 - Good</option>
                     <option value="3">3 - Average</option>
@@ -52,9 +52,8 @@
             </div>
             <div class="mb-3">
                 <label for="comment" class="form-label">Your Review</label>
-                <textarea id="comment" th:field="*{comment}" rows="3" class="form-control"
+                <textarea id="comment" name="comment" rows="3" class="form-control"
                           placeholder="Write your review..." required></textarea>
-                <div class="field-error" th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}"></div>
             </div>
             <button type="submit" class="btn-green">Submit Review</button>
         </form>

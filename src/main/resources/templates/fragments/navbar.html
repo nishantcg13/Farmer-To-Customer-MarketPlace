@@ -3,7 +3,7 @@
 <body>
 <nav th:fragment="siteNavbar" class="nav-links">
     <!-- Public / Unauthenticated Navigation -->
-    <th:block th:unless="${isAuthenticated}">
+    <th:block th:unless="${session.userId != null}">
         <a th:href="@{/}">Home</a>
         <span class="nav-sep">|</span>
         <a th:href="@{/products}">Products</a>
@@ -16,7 +16,7 @@
     </th:block>
 
     <!-- Consumer Navigation -->
-    <th:block th:if="${isAuthenticated and userRole == 'CONSUMER'}">
+    <th:block th:if="${session.userId != null and session.userRole == 'CONSUMER'}">
         <a th:href="@{/consumer/dashboard}">Dashboard</a>
         <span class="nav-sep">|</span>
         <a th:href="@{/products}">Products</a>
@@ -35,7 +35,7 @@
     </th:block>
 
     <!-- Farmer Navigation -->
-    <th:block th:if="${isAuthenticated and userRole == 'FARMER'}">
+    <th:block th:if="${session.userId != null and session.userRole == 'FARMER'}">
         <a th:href="@{/farmer/dashboard}">Dashboard</a>
         <span class="nav-sep">|</span>
         <a th:href="@{/farmer/products}">Products</a>
@@ -49,9 +49,9 @@
         </form>
     </th:block>
 
-    <!-- Admin / Fallback Authenticated Navigation -->
-    <th:block th:if="${isAuthenticated and userRole != 'CONSUMER' and userRole != 'FARMER'}">
-        <a th:href="@{/}">Home</a>
+    <!-- Admin Navigation -->
+    <th:block th:if="${session.userId != null and session.userRole == 'ADMIN'}">
+        <a th:href="@{/admin/farmers/pending}">Pending Farmers</a>
         <span class="nav-sep">|</span>
         <a th:href="@{/products}">Products</a>
         <span class="nav-sep">|</span>

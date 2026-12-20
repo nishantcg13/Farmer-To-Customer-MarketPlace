@@ -1,4 +1,4 @@
-package com.cdac.serviceimpl;
+package com.cdac.serviceImpl;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -22,22 +22,22 @@ public class ProductService {
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
-    
- // Search products by name
+
+    // Search products by name
     public List<Product> searchProductsByName(String name) {
         return productRepository.findByNameContainingIgnoreCase(name);
     }
 
- // Get products by category
+    // Get products by category
     public List<Product> getProductsByCategory(Long categoryId) {
         return productRepository.findByCategoryId(categoryId);
     }
-    
- // Search products by location
+
+    // Search products by location
     public List<Product> searchProductsByLocation(String location) {
         return productRepository.findByLocationContainingIgnoreCase(location);
     }
-    
+
     // Get product by ID
     public Optional<Product> getProductById(Long id) {
         return productRepository.findById(id);
